@@ -1,0 +1,205 @@
+.sketchpad-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.sketchpad-controls {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: #1e1e1e;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border: 1px solid #333;
+}
+
+.sketchpad-controls button {
+  padding: 0.7rem 1.5rem;
+  background: #4285f4;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.sketchpad-controls button:hover:not(:disabled) {
+  background: #5294ff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.sketchpad-controls button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.sketchpad-controls button:disabled {
+  background: #2d5fbb;
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+  box-shadow: none;
+}
+
+.zoom-info,
+.component-info {
+  margin-left: auto;
+  font-size: 14px;
+  color: #bbb;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  background: #252525;
+  border-radius: 6px;
+}
+
+.component-info {
+  background: #4285f4;
+  color: white;
+  margin-left: 1rem;
+}
+
+.sketchpad-canvas {
+  border: 2px solid #333;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #1a1a1a;
+  position: relative;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  transition: box-shadow 0.3s ease;
+}
+
+.sketchpad-canvas:hover {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.sketchpad-canvas svg {
+  display: block;
+  transition: transform 0.15s ease-out;
+}
+
+/* Component styling */
+.canvas-component {
+  transition: opacity 0.3s ease;
+}
+
+.canvas-component.hovered .component-debug-border {
+  stroke-width: 2;
+}
+
+.component-label {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.canvas-component.hovered .component-label {
+  opacity: 1;
+}
+
+/* Component list */
+.component-list {
+  background: #1e1e1e;
+  border-radius: 12px;
+  padding: 1rem;
+  margin-top: 1rem;
+  border: 1px solid #333;
+}
+
+.component-list h3 {
+  color: white;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  border-bottom: 1px solid #333;
+  padding-bottom: 0.5rem;
+}
+
+.component-list ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.component-list li {
+  background: #252525;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  color: #bbb;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 14px;
+}
+
+.component-list li:hover {
+  background: #333;
+}
+
+.component-list li.selected {
+  background: #4285f4;
+  color: white;
+}
+
+/* Animation classes */
+.canvas-component.animating {
+  opacity: 0;
+  animation: componentFadeIn 0.8s ease-out forwards;
+}
+
+@keyframes componentFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* SVG element animations */
+.sketchpad-canvas svg path.animating,
+.sketchpad-canvas svg line.animating,
+.sketchpad-canvas svg polyline.animating {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: draw 1.5s ease-out forwards;
+}
+
+.sketchpad-canvas svg rect.animating,
+.sketchpad-canvas svg circle.animating,
+.sketchpad-canvas svg ellipse.animating,
+.sketchpad-canvas svg polygon.animating {
+  opacity: 0;
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+.sketchpad-canvas svg text.animating {
+  opacity: 0;
+  animation: fadeIn 0.8s ease-out forwards;
+  animation-delay: 0.5s !important; /* Ensure text appears after shapes */
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
